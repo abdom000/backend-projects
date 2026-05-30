@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+  <article class="post">
+    <h1>{{ post.title }}</h1>
+    <div class="muted">in {{ post.category.name }} • by {{ post.author.username }} • {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+    {% if post.image_filename %}
+      <img class="post-image" src="{{ url_for('main.uploaded_file', filename=post.image_filename) }}" alt="attachment">
+    {% endif %}
+    <div class="content">{{ post.content|safe|urlize(nofollow=True) }}</div>
+  </article>
+
+  <section class="comments">
+    <h2>Comments</h2>
+    <div class="comment-list">
+      {% for c in comments %}
+        <div class="comment">
+          <div class="meta">{{ c.author.username }} • {{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+          <div class="body">{{ c.content|e }}</div>
+        </div>
+      {% else %}
+        <p class="muted">No comments yet.</p>
+      {% endfor %}
+    </div>
+
+    <div class="comment-form">
+      {% if current_user.is_authenticated %}
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="field">
+            {{ form.content.label }}
+            {{ form.content(rows=4) }}
+            {% for e in form.content.errors %}<div class="error">{{ e }}</div>{% endfor %}
+          </div>
+          {{ form.submit(class_='btn btn-primary') }}
+        </form>
+      {% else %}
+        <p>You must <a href="{{ url_for('auth.login', next=request.path) }}">log in</a> to comment.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

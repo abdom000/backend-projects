@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  studyhub:
+    build: .
+    ports:
+      - "8080:5000"
+    environment:
+      - FLASK_ENV=development
+      - SECRET_KEY=your-secret-key-change-in-production
+      - DATABASE_URL=sqlite:///:memory:
+      - MAIL_MODE=console
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped

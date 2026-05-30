@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Categories</h1>
+  <div class="grid">
+    {% for c in categories %}
+      <a class="card" href="{{ url_for('main.category_view', category_id=c.id) }}">
+        <h3>{{ c.name }}</h3>
+        <p class="muted">{{ c.description or '—' }}</p>
+      </a>
+    {% else %}
+      <p>No categories yet.</p>
+    {% endfor %}
+  </div>
+
+  <h2>Recent Posts</h2>
+  <div class="list">
+    {% for p in posts %}
+      <div class="item">
+        <a href="{{ url_for('main.post_detail', post_id=p.id) }}"><strong>{{ p.title }}</strong></a>
+        <div class="muted">in {{ p.category.name }} • by {{ p.author.username }} • {{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+      </div>
+    {% else %}
+      <p>No posts yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

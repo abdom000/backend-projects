@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Materials</h1>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<ul>
+    {% for m in materials %}
+        <li>
+            <a href="{% url 'material_detail' m.pk %}">{{ m.title }}</a>
+            ({{ m.subject }} — {{ m.instructor }})
+            {% if m.average_rating %}
+                — Rating: {{ m.average_rating|floatformat:1 }}/5
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No materials yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

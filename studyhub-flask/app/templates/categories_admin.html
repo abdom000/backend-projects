@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Manage Categories</h1>
+<p><a class="btn btn-primary" href="{{ url_for('main.category_new') }}">New Category</a></p>
+<table style="width:100%">
+  <tr><th style="text-align:left">Name</th><th style="text-align:left">Description</th><th>Actions</th></tr>
+  {% for c in categories %}
+  <tr>
+    <td>{{ c.name }}</td>
+    <td class="muted">{{ c.description }}</td>
+    <td>
+      <a class="btn" href="{{ url_for('main.category_edit', category_id=c.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('main.category_delete', category_id=c.id) }}" style="display:inline" onsubmit="return confirm('Delete?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">No categories.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

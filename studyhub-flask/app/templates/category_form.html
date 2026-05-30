@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ action }} Category</h1>
+<form method="post" class="form">
+  {{ form.hidden_tag() }}
+  <div class="field">{{ form.name.label }} {{ form.name() }}{% for e in form.name.errors %}<div class="error">{{ e }}</div>{% endfor %}</div>
+  <div class="field">{{ form.description.label }} {{ form.description(rows=4) }}</div>
+  {{ form.submit(class_='btn btn-primary') }}
+</form>
+{% endblock %}

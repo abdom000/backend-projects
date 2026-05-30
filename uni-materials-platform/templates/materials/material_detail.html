@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ material.title }}</h2>
+<p>{{ material.description }}</p>
+<p>Subject: {{ material.subject }} | Instructor: {{ material.instructor }}</p>
+<p>Uploaded by {{ material.uploaded_by.username }} on {{ material.uploaded_at }}</p>
+<p>
+    File: <a href="{{ material.file.url }}">Download</a>
+</p>
+
+<h3>Rating</h3>
+{% if material.average_rating %}
+<p>Average rating: {{ material.average_rating|floatformat:1 }}/5</p>
+{% else %}
+<p>No ratings yet.</p>
+{% endif %}
+
+{% if user.is_authenticated %}
+    <form method="post" action="{% url 'add_rating' material.pk %}">
+        {% csrf_token %}
+        {{ rating_form.value }}
+        <button type="submit">
+            {% if user_rating %}Update rating{% else %}Rate{% endif %}
+        </button>
+    </form>
+{% else %}
+    <p><a href="{% url 'login' %}">Log in</a> to rate.</p>
+{% endif %}
+
+<h3>Comments</h3>
+<ul>
+    {% for c in material.comments.all %}
+        <li>
+            <b>{{ c.user.username }}</b> ({{ c.created_at }}): {{ c.text }}
+        </li>
+    {% empty %}
+        <li>No comments yet.</li>
+    {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'add_comment' material.pk %}">
+    {% csrf_token %}
+    {{ comment_form.text }}
+    <button type="submit">Add comment</button>
+</form>
+{% else %}
+    <p><a href="{% url 'login' %}">Log in</a> to comment.</p>
+{% endif %}
+{% endblock %}

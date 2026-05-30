@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Edit Post</h1>
+<form method="post" enctype="multipart/form-data" class="form">
+  {{ form.hidden_tag() }}
+  <div class="field">{{ form.title.label }} {{ form.title() }}{% for e in form.title.errors %}<div class="error">{{ e }}</div>{% endfor %}</div>
+  <div class="field">{{ form.content.label }} {{ form.content(rows=6) }}{% for e in form.content.errors %}<div class="error">{{ e }}</div>{% endfor %}</div>
+  <div class="field">{{ form.category_id.label }} {{ form.category_id() }}{% for e in form.category_id.errors %}<div class="error">{{ e }}</div>{% endfor %}</div>
+  {{ form.submit(class_='btn btn-primary') }}
+</form>
+
+<form method="post" action="{{ url_for('main.delete_post', post_id=post.id) }}" onsubmit="return confirm('Delete this post?');">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-outline" type="submit">Delete</button>
+</form>
+{% endblock %}
